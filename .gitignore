@@ -1,0 +1,11 @@
+__pycache__/
+/build/
+/Visao_do_Banco/bin/
+/Visao_do_Banco/obj/
+/Visao_do_Banco/*.depend
+/Visao_do_Banco/*.layout
+/clientes.bin
+/backup_rh.bin
+/urnas.bin
+/folha.dat
+/estoque.txt
