@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,9 +54,11 @@ int main(void)
     Cedula *votos = NULL;
     for (size_t i = 0; i < total; i++) {
         Cedula cedula = {0};
-        char titulo[13];
+        char titulo[13], separador;
         printf("Título (até 12 dígitos), zona e voto %zu: ", i + 1);
-        if (scanf(" %12[0-9] %d %d", titulo, &cedula.eleitor.zona, &cedula.numero_voto) != 3 ||
+        if (scanf(" %12[0-9]%c", titulo, &separador) != 2 ||
+            !isspace((unsigned char)separador) ||
+            scanf("%d %d", &cedula.eleitor.zona, &cedula.numero_voto) != 2 ||
             !adicionar(&votos, i, titulo, cedula)) {
             free(votos);
             return 1;
