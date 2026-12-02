@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,7 +15,7 @@ int main(void)
     for (int i = 0; i < 3; i++) {
         printf("Código, nome e preço do produto %d, em linhas separadas:\n", i + 1);
         if (scanf("%d %49[^\n] %f", &produtos[i].codigo, produtos[i].nome, &produtos[i].preco) != 3 ||
-            !(produtos[i].preco >= 0) || strchr(produtos[i].nome, '\t')) return 1;
+            !isfinite(produtos[i].preco) || produtos[i].preco < 0 || strchr(produtos[i].nome, '\t')) return 1;
     }
     FILE *arquivo = fopen("estoque.txt", "w");
     if (!arquivo) { perror("estoque.txt"); return 1; }
