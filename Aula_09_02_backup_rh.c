@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,7 +18,7 @@ int main(void)
         memset(original, 0, sizeof *original);
         puts("Digite ID, cargo e salário em linhas separadas:");
         if (scanf("%d %29[^\n] %f", &original->id, original->cargo, &original->salario) == 3 &&
-            original->salario >= 0) {
+            isfinite(original->salario) && original->salario >= 0) {
             memcpy(backup, original, sizeof *backup);
             FILE *arquivo = fopen("backup_rh.bin", "wb");
             if (arquivo) {
