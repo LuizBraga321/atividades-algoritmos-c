@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 
 static double somar(double a, double b)
@@ -25,7 +26,7 @@ int main(void)
     double a, b, resultado;
     char op;
     puts("Digite uma expressão (ex.: 8 / 2):");
-    if (scanf("%lf %c %lf", &a, &op, &b) != 3) return 1;
+    if (scanf("%lf %c %lf", &a, &op, &b) != 3 || !isfinite(a) || !isfinite(b)) return 1;
     switch (op) {
         case '+': resultado = somar(a, b); break;
         case '-': resultado = subtrair(a, b); break;
@@ -35,6 +36,10 @@ int main(void)
             resultado = dividir(a, b);
             break;
         default: puts("Operação inválida."); return 1;
+    }
+    if (!isfinite(resultado)) {
+        puts("Resultado fora do intervalo.");
+        return 1;
     }
     printf("Resultado: %.2f\n", resultado);
     return 0;
