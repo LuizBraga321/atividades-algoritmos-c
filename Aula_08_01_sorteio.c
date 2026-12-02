@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -53,7 +54,7 @@ int main(void)
     for (size_t i = 0; i < quantidade; i++) {
         printf("Nome e preço do produto %zu (em linhas separadas):\n", i + 1);
         if (scanf(" %79[^\n] %lf", produtos[i].nome, &produtos[i].preco) != 2 ||
-            !(produtos[i].preco >= 0)) {
+            !isfinite(produtos[i].preco) || produtos[i].preco < 0) {
             free(produtos);
             return 1;
         }
