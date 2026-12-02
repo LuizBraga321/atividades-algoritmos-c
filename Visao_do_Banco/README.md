@@ -1,10 +1,10 @@
 # Visão do Banco — Parte I
 
-Simulador de carteira digital em C (C99), baseado no enunciado da atividade.
+Simulador de carteira digital em C99. O menu permite cadastrar clientes, movimentar contas e consultar o histórico durante uma sessão. As [instruções em inglês](../README.en.md#visão-do-banco) também cobrem a compilação deste projeto.
 
 ## Como executar no Code::Blocks
 
-1. Extraia o ZIP.
+1. Clone o repositório ou extraia o ZIP e entre na pasta do simulador.
 2. Abra o arquivo `Visao_do_Banco.cbp` no Code::Blocks com o compilador GCC/MinGW instalado.
 3. Pressione F9 (Build and Run).
 
@@ -30,4 +30,4 @@ Alternativa pelo terminal: `gcc -std=c99 -Wall -Wextra main.c banco.c -lm -o ban
 
 ## Validação
 
-Compilado com GCC usando `-std=c99 -Wall -Wextra -Wpedantic -Werror`. Testes de fluxo via terminal verificaram bloqueio antes de abrir o banco, saldo inicial, incompatibilidade de contas, empréstimo e bloqueio de empréstimo repetido, alerta de saldo negativo, limites de títulos, sorteio com e sem todos os títulos, valor do prêmio e histórico de cinco movimentações. O Code::Blocks em si não foi executado neste ambiente.
+Na raiz do repositório, execute `python3 tests/run_tests.py`. Os testes do simulador percorrem o menu, abrem contas, verificam o limite e a concessão de empréstimo, consultam as últimas cinco transações e conferem o registro do prêmio depois do sorteio. O [workflow](../.github/workflows/c-ci.yml) executa esses cenários com GCC e Clang.
